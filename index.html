@@ -23,6 +23,32 @@ fbq('track','ViewContent');
 </script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1158681507023180&ev=PageView&noscript=1"/></noscript>
 
+<!-- TikTok Pixel (Pixel On Blue Natal, 07/12). InitiateCheckout e CompletePayment vêm do checkout da Cakto. -->
+<script>
+!function (w, d, t) {
+  w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(
+var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script")
+;n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+
+  ttq.load('DCBBK13C77U3QQ2A14D0');
+  ttq.page();
+  ttq.track('ViewContent', { contents: [{ content_id: 'kit-natal', content_type: 'product', content_name: 'Kit Natal Mágico' }], value: 37.00, currency: 'BRL' });
+}(window, document, 'ttq');
+(function(){
+  // Clique em qualquer botão que leva ao checkout (links da Cakto e botões dos popups de oferta)
+  var IDS = { bmSim: 1, bmNao: 1, upSim: 1, upNao: 1, upBasico: 1 };
+  document.addEventListener("click", function(e){
+    var a = e.target && e.target.closest ? e.target.closest("a") : null;
+    if (!a || !window.ttq) return;
+    var href = a.getAttribute("href") || "";
+    if (href.indexOf("pay.cakto.com.br") >= 0 || IDS[a.id]) {
+      try { ttq.track('ClickButton', { contents: [{ content_id: 'kit-natal', content_type: 'product', content_name: 'Kit Natal Mágico' }], currency: 'BRL', value: 37.00 }); } catch(err) {}
+    }
+  }, true);
+})();
+</script>
+
+
 <style>
 :root{
   --red:#e0382e; --red-d:#a8241c; --red-dd:#8c1a14;
